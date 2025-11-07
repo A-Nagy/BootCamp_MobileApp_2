@@ -29,7 +29,7 @@ class ProductsApi {
        throw Exception('Failed to fetch products, code: ${response.statusCode}');
     }
   }
-
+/*
    static Future<ProductDto> fetchProductById(int id) async {
     final uri = Uri.parse('$_base/products/$id');
     final response = await http.get(uri);
@@ -38,5 +38,5 @@ class ProductsApi {
        return ProductDto.fromJson(body);
     }
     throw Exception('Failed to fetch product id=$id');
-  }
+  }*/
 }

@@ -1,6 +1,4 @@
-import 'package:firstexamples/Core/Features/Auth/splashScreen.dart';
 import 'package:firstexamples/Core/Features/Categories/presentation/screens/categories_screen.dart';
-import 'package:firstexamples/Core/Features/Products/presentation/screens/product_Details.dart';
 import 'package:firstexamples/Core/Features/Products/presentation/screens/product_screen.dart';
 import 'package:flutter/material.dart';
  void main() {
@@ -20,7 +18,7 @@ class MyApp extends StatelessWidget {
       initialRoute: "products",
       routes: {
         "products":(_)=>const ProductsScreen(),
-//"productsDetails":(_)=>const ProductDetailsScreen(p),
+       //"productsDetails":(_)=>const ProductDetailsScreen(p),
         "categoryHome":(_)=> const CategoriesScreen(),
 
       },

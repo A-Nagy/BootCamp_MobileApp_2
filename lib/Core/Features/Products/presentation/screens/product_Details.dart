@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 class ProductDetailsScreen extends StatelessWidget {
   final ProductDto product;
 
-  const ProductDetailsScreen({Key? key, required this.product}) : super(key: key);
+  const ProductDetailsScreen({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {

@@ -5,18 +5,20 @@ import 'package:flutter/material.dart';
 
 class ProductCard extends StatelessWidget {
   final ProductDto product;
-//  final VoidCallback onTap;
-  const ProductCard({Key? key, required this.product }) : super(key: key);
+  final VoidCallback onTap;
+
+  const ProductCard({super.key, required this.product,required this.onTap });
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 3,
+      elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-
+        onTap: onTap,
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
              Container(
               width: 120,
@@ -35,24 +37,48 @@ class ProductCard extends StatelessWidget {
                   : const Icon(Icons.image, size: 48),
             ),
 
-             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(product.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 6),
-                    Text(product.description, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.grey.shade700)),
-                    const Spacer(),
-                    Text('\$${product.price.toString()}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.green)),
-                  ],
-                ),
-              ),
-            ),
+              Expanded(
+                child:Padding(
+                    padding:const EdgeInsets.all(10),
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(product.title??"UnNamed",
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style:TextStyle(
+                                  fontSize:16,color: Colors.black
+                              )),
+                          const SizedBox(height: 8,),
+                          Text(product.description??"_",
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style:TextStyle(
+                                  fontSize:12,color: Colors.grey.shade600
+                              )),
+                          const SizedBox(height: 8,),
+                          Text(product.price.toString() ,
+                              style:TextStyle(
+                                  fontSize:12,color: Colors.red
+                              )),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              Icon(Icons.inventory, size: 16,color: Colors.grey.shade700),
+                              const SizedBox(width: 8),
+                              Text("Qty:${product.price ?? 0 }", style: TextStyle(color:Colors.grey.shade800 ))
+
+                            ],
+                          )
+                        ]
+                    )))
+
+
+
           ],
         ),
-      ),
+      )
     );
+
   }
 }

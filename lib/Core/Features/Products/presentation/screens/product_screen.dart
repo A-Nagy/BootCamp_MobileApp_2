@@ -2,12 +2,14 @@
 
 import 'package:firstexamples/Core/Features/Products/data/model/product_Dto.dart';
 import 'package:firstexamples/Core/Features/Products/presentation/screens/product_Details.dart';
+import 'package:firstexamples/Core/Features/Products/presentation/widgets/Product_card.dart';
 import 'package:flutter/material.dart';
 import '../../data/services/products_api.dart';
- import '../widgets/product_card.dart';
 
 class ProductsScreen extends StatefulWidget {
-  const ProductsScreen({Key? key}) : super(key: key);
+
+
+  const ProductsScreen({Key? key }) : super(key: key);
 
   @override
   State<ProductsScreen> createState() => _ProductsScreenState();
@@ -39,7 +41,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
           IconButton(onPressed: _reload, icon: const Icon(Icons.refresh)),
         ],
       ),
-      body: FutureBuilder<List<ProductDto>>(
+      body: FutureBuilder(
         future: _futureProducts,
         builder: (context, snapshot) {
           // حالة التحميل
@@ -76,7 +78,9 @@ class _ProductsScreenState extends State<ProductsScreen> {
             separatorBuilder: (_, __) => const SizedBox(height: 8),
             itemBuilder: (context, index) {
               final p = products[index];
-              return ProductCard(product: p);
+              return ProductCard(product:p ,onTap:(){
+                Navigator.push(context,MaterialPageRoute(builder: (_)=>ProductDetailsScreen(product: p)));
+              }  );
             },
           );
         },
